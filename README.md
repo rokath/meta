@@ -1,21 +1,22 @@
 # meta
 
-Private, rechner- und repo-übergreifende Infos und Setups.
+Shared, cross-repository and cross-machine setup of [rokath](https://github.com/rokath)'s repositories, for example the universal rules for AI coding agents.
 
-| Ordner      | Inhalt                                                  |
-|-------------|---------------------------------------------------------|
-| `ai/`       | KI-Setups (Claude, Prompts, Skills, Agenten)            |
-| `repos/`    | Übersicht und Notizen zu den einzelnen Repos            |
-| `machines/` | Rechnerspezifische Einstellungen und Unterschiede       |
-| `scripts/`  | Hilfsskripte, z. B. `sync-repos.sh`                     |
+`meta` is always checked out **next to** the other repositories (`../meta`), on Linux, macOS and Windows alike.
 
-**Keine API-Keys oder Tokens ablegen.** Dateien nach dem Muster `*.local.*` und `.env` werden ignoriert.
+> **This repository is public.** Private or machine-specific information (machine names, local paths, device lists, credentials) does not belong here; it is kept in a private repository.
 
-## Repos synchronisieren
+| Folder | Content |
+|--------|---------|
+| [`ai/`](./ai/) | Universal agent rules, Claude Code hook, keybindings, templates for repositories |
+| [`repos/`](./repos/) | Notes on the public repositories |
+| [`scripts/`](./scripts/) | Helper scripts, for example `sync-repos.sh` |
+
+## Sync All Repositories
 
 ```sh
-scripts/sync-repos.sh            # Standard: Ordner über diesem Repo, z. B. ~/repos
-scripts/sync-repos.sh ~/anderer/ordner
+bash scripts/sync-repos.sh            # default: the folder containing meta, e.g. ~/repos
+bash scripts/sync-repos.sh ~/other/folder
 ```
 
-Das Skript holt für jedes Repo den Stand vom Remote und zieht nur per Fast-Forward nach, wenn keine lokalen Änderungen und keine eigenen Commits vorliegen. Alles andere wird nur gemeldet.
+For each repository the script fetches from the remote and fast-forwards only if there are no local changes and no unpushed commits. Everything else is only reported.
