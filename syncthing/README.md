@@ -1,16 +1,47 @@
 # Syncthing-Wartung
 
-Ort: öffentliches Repo `meta`, Ordner `syncthing/` (auf jedem Gerät neben den
-anderen Repos, unter Android in Termux per
-`git clone https://github.com/rokath/meta.git`).
+## Kurzfassung
 
-Für die laufende Wartung sind nur zwei Dateien relevant:
+`syncthing-maintenance.sh` räumt auf einem Gerät alle Syncthing-Ordner auf, die
+direkt in einem Elternordner liegen (z. B. `~/Syncthing/Fotos_abc12-def34_`):
 
-- `syncthing-maintenance.sh` führt die Wartung aus.
-- `master.stignore` ist die gemeinsame Ignorierliste.
+1. **Ignorierliste verteilen:** kopiert `master.stignore` als `.stignore` in
+   jeden dieser Ordner. Das ist nötig, weil Syncthing `.stignore` nicht selbst
+   synchronisiert.
+2. **Fremden Systemmüll löschen:** entfernt Dateien anderer Betriebssysteme,
+   z. B. auf dem Mac `Thumbs.db` und `Desktop.ini`, unter Windows `.DS_Store`
+   und `._*`. Die Dateien des eigenen Systems bleiben.
+3. **Konfliktkopien (`*.sync-conflict-*`)** bleiben unangetastet, außer man
+   verlangt es per Option: identische Duplikate löschen, alte abweichende
+   archivieren oder ein fehlendes Original wiederherstellen.
 
-Die alten Prüf-, Migrations- und Setupskripte liegen als Sicherung im privaten
-Setup-Repo.
+Das Skript zeigt immer zuerst den Plan und ändert erst nach der Eingabe `ja`.
+`--dry-run` und `--status` ändern nie etwas. Tabu sind immer `.stfolder`,
+`.stversions`, Papierkörbe und `Android/data`.
+Es läuft unter macOS, Linux, Windows (Git Bash) und Android (Termux).
+
+## Schnellstart
+
+```sh
+cd ~/Syncthing                                                  # Elternordner der Syncthing-Ordner
+sh ~/repos/meta/syncthing/syncthing-maintenance.sh --dry-run    # nur ansehen
+sh ~/repos/meta/syncthing/syncthing-maintenance.sh              # ausführen (Syncthing vorher pausieren)
+```
+
+Vorher `git pull` im Repo `meta`, damit `master.stignore` aktuell ist.
+Android: einmal in Termux `termux-setup-storage` und
+`git clone https://github.com/rokath/meta.git`.
+
+## Dateien
+
+- `syncthing-maintenance.sh`: das Wartungsskript.
+- `master.stignore`: die einzige Vorlage für alle `.stignore`-Dateien. Nur hier ändern.
+
+Die Einstellungen der einzelnen Geräte (welche Ordner, welche Partner) sichert
+ein eigenes Skript im privaten Setup-Repo. Dort liegen auch die alten Prüf- und
+Migrationsskripte.
+
+## Details
 
 ## Grundidee
 
