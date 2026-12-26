@@ -1,5 +1,10 @@
 # Syncthing-Wartung
 
+> **Zwei Orte, ein Grund:** Hier liegt das öffentliche Werkzeug, damit jedes
+> Gerät es ohne Zugangsdaten holen kann, auch ein Handy in Termux. Die privaten
+> Einstellungen der einzelnen Geräte (Ordner, Partner, IDs) liegen in
+> `../../pri/setup/syncthing/` ([README](../../pri/setup/syncthing/README.md)).
+
 ## Kurzfassung
 
 `syncthing-maintenance.sh` räumt auf einem Gerät alle Syncthing-Ordner auf, die
@@ -19,6 +24,15 @@ Das Skript zeigt immer zuerst den Plan und ändert erst nach der Eingabe `ja`.
 `--dry-run` und `--status` ändern nie etwas. Tabu sind immer `.stfolder`,
 `.stversions`, Papierkörbe und `Android/data`.
 Es läuft unter macOS, Linux, Windows (Git Bash) und Android (Termux).
+
+**Empfohlenes Vorgehen:**
+
+| Wann | Was |
+|------|-----|
+| Ignorierliste ändern | nur hier in `master.stignore`, dann committen und pushen |
+| danach auf jedem Gerät | `git pull` in `meta`, dann das Skript (genügt: `--ignore-only`) |
+| gelegentlich und nach neuen Ordnern | auf jedem Gerät `--dry-run`, dann echter Lauf |
+| Syncthing-Einstellungen geändert | Gerät sichern, siehe `pri/setup/syncthing` |
 
 ## Schnellstart
 
