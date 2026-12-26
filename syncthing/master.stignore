@@ -19,7 +19,6 @@
 (?d)(?i).trash
 (?d)(?i).thumbnails
 (?d)(?i)**/Android/media/*/cache
-(?d).nomedia
 
 // macOS und iOS
 (?d)(?i).DS_Store
