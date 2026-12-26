@@ -35,6 +35,7 @@ When Claude Code starts, resumes or clears a session, it runs `../meta/ai/claude
 
 * shows a short status to the user, with ✅ for OK and ⚠️ for anything that needs attention (keybindings installed? branch behind `origin`? local changes? `meta` behind?),
 * passes the results and `docs/Handoff.md` to the agent.
+* runs `../pri/setup/session-start-check.sh` if it exists (the maintainer's private checks, for example whether the Syncthing settings of this machine are saved) and shows its lines.
 
 It changes nothing. It needs `bash` and `git`; on Windows Claude Code runs it in Git Bash. Claude Code may ask once whether to trust the project's hooks. Review or disable it with `/hooks`.
 

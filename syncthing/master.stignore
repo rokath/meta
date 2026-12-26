@@ -1,0 +1,51 @@
+// Zentrale Syncthing-Ignorierliste fuer macOS, Windows, Linux und Android.
+// Diese Datei wird von syncthing-maintenance.sh als .stignore in alle erkannten
+// Syncthing-Ordner kopiert.
+//
+// (?i) = Gross-/Kleinschreibung ignorieren
+// (?d) = ignorierte Datei/Ordner darf entfernt werden, wenn sie die
+//        von einem anderen Geraet kommende Ordnerloeschung verhindert.
+//
+// Deshalb tragen alle Regeln bewusst (?d). Kommentare beginnen in der
+// Syncthing-Syntax mit // und stehen nie hinter einem Muster.
+
+// Syncthing-Konfliktkopien
+(?d)*.sync-conflict-*
+
+// Android und Hersteller-Galerien
+(?d)(?i).trashed-*
+(?d)(?i).globalTrash
+(?d)(?i).deleteRecord
+(?d)(?i).trash
+(?d)(?i).thumbnails
+(?d)(?i)**/Android/media/*/cache
+(?d).nomedia
+
+// macOS und iOS
+(?d)(?i).DS_Store
+(?d)(?i)._*
+(?d)(?i).AppleDouble
+(?d)(?i).Spotlight-V100
+(?d)(?i).fseventsd
+(?d)(?i).Trashes
+(?d)(?i).TemporaryItems
+(?d)(?i).LSOverride
+
+// Windows
+(?d)(?i)Thumbs.db
+(?d)(?i)ehthumbs.db
+(?d)(?i)ehthumbs_vista.db
+(?d)(?i)Desktop.ini
+(?d)(?i)$RECYCLE.BIN
+(?d)(?i)System Volume Information
+(?d)(?i)~$*
+
+// Linux, Unix und Editoren
+(?d)(?i).Trash-*
+(?d)(?i).directory
+(?d)(?i)lost+found
+(?d)*~
+(?d)(?i).*.swp
+(?d)(?i).*.swo
+(?d)(?i).nfs*
+(?d)(?i).fuse_hidden*

@@ -9,6 +9,7 @@ Shared, cross-repository and cross-machine setup of [rokath](https://github.com/
 | Folder | Content |
 |--------|---------|
 | [`ai/`](./ai/) | Universal agent rules, Claude Code hook, keybindings, templates for repositories |
+| [`syncthing/`](./syncthing/) | Syncthing maintenance script and shared ignore list (German) |
 | [`repos/`](./repos/) | Notes on the public repositories |
 | [`scripts/`](./scripts/) | Helper scripts, for example `sync-repos.sh` |
 

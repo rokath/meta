@@ -74,6 +74,15 @@ meta_icon="✅"
 [ "$meta_behind" != "0" ] && meta_icon="⚠️"
 msg="$msg
   $meta_icon META: fetch $meta_fetch, behind $meta_behind, ahead $meta_ahead."
+
+# Optional private checks of the maintainer (sibling repository pri, not public).
+private_checks=""
+private_script="$meta_dir/../pri/setup/session-start-check.sh"
+if [ -f "$private_script" ]; then
+  private_checks=$(bash "$private_script" 2>/dev/null)
+  [ -n "$private_checks" ] && msg="$msg
+$(printf '%s\n' "$private_checks" | sed 's/^/  /')"
+fi
 msg="$msg
   ➜ Agent reads AGENTS.md (meta + repository) and docs/Handoff.md and confirms with your first message."
 
@@ -84,6 +93,8 @@ ctx="SessionStart hook results (meta/ai/AGENTS.md section 1, already run by the 
 - keybindings: $kb_state
 - git: branch $branch, fetch $fetch_state, behind origin by $behind, ahead by $ahead
 - meta (universal rules): fetch $meta_fetch, behind origin by $meta_behind, ahead by $meta_ahead
+- private setup checks (tell the user about each line, suggest the command shown):
+${private_checks:-  (none)}
 - local changes (git status --porcelain):
 ${changes:-  (none)}
 
